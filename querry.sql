@@ -1,0 +1,6 @@
+create database charity;
+use charity;
+create table donor(donorID int auto_increment,fullName varchar(30) not null,email varchar(30) not null,password varchar(30) not null,phoneNo int not null,dnpref varchar(30) not null,constraint primary key dpk(donorID));
+create table patient(patID int auto_increment,fullName varchar(30) not null,email varchar(30) not null,password varchar(30) not null,phoneNo int not null,medCond varchar(30)not null,constraint primary key ppk(patID));
+create table admin(adminID int,fullName varchar(30)not null,password varchar(30) not null,role varchar(30)not null,constraint primary key adpk(adminID));
+create table donation(donatnID int,donorID int not null,patID int not null,dontype varchar(30) not null,amount varchar(30) not null,equipment varchar(30)not null,constraint primary key dtpk(donatnID),constraint foreign key dfk(donorID)references donor(donorID)on delete cascade on update cascade,constraint foreign key ptfk(patID)references patient(patID)on delete cascade on update cascade);
